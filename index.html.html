@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee By Design — Ballarat</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --espresso: #1A0F08;
+    --deep: #0F0804;
+    --cream: #F5EDD8;
+    --amber: #C8621A;
+    --gold: #D4A853;
+    --fog: #FAF7F2;
+    --muted: #8B7355;
+    --smoke: #3D2B1F;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--espresso);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: transparent;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(15,8,4,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(212,168,83,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 600;
+    letter-spacing: 0.05em; color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(245,237,216,0.7); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--amber); color: var(--fog);
+    border: none; padding: 0.65rem 1.5rem; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.3s, transform 0.2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: #e0731f; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Grain texture overlay */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+    opacity: 0.5; pointer-events: none;
+  }
+
+  /* Radial light */
+  .hero::after {
+    content: '';
+    position: absolute; inset: 0; z-index: 0;
+    background: radial-gradient(ellipse 70% 60% at 55% 45%, rgba(200,98,26,0.18) 0%, transparent 65%),
+                radial-gradient(ellipse 40% 30% at 20% 80%, rgba(212,168,83,0.1) 0%, transparent 50%);
+  }
+
+  .hero-bg-lines {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(212,168,83,0.04) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(212,168,83,0.04) 80px);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    max-width: 1200px; width: 100%; padding: 0 4rem;
+    padding-top: 6rem;
+  }
+
+  .hero-text { }
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.4rem; display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 6vw, 5.5rem);
+    font-weight: 800; line-height: 1.0;
+    color: var(--cream); margin-bottom: 1.6rem;
+  }
+  h1 em { color: var(--gold); font-style: italic; }
+  h1 .line2 { display: block; color: rgba(245,237,216,0.55); font-size: 0.72em; font-weight: 400; margin-top: 0.15em; }
+
+  .hero-desc {
+    font-size: 1rem; line-height: 1.75; color: rgba(245,237,216,0.6);
+    max-width: 420px; margin-bottom: 2.5rem; font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 1.2rem; align-items: center; }
+  .btn-primary {
+    background: var(--amber); color: var(--fog);
+    border: none; padding: 0.9rem 2.2rem; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 24px rgba(200,98,26,0.4);
+  }
+  .btn-primary:hover {
+    background: #e0731f; transform: translateY(-2px);
+    box-shadow: 0 8px 36px rgba(200,98,26,0.55);
+  }
+  .btn-ghost {
+    color: var(--cream); text-decoration: none;
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 500; border-bottom: 1px solid rgba(245,237,216,0.3);
+    padding-bottom: 2px; transition: color 0.3s, border-color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ── 3D COFFEE CUP SCENE ── */
+  .hero-scene {
+    display: flex; align-items: center; justify-content: center;
+    perspective: 800px;
+  }
+
+  .scene-wrap {
+    position: relative; width: 360px; height: 360px;
+  }
+
+  /* Glow disc */
+  .glow-disc {
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    width: 220px; height: 40px;
+    background: radial-gradient(ellipse, rgba(200,98,26,0.5) 0%, transparent 70%);
+    filter: blur(18px);
+    animation: glowPulse 3s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%,100% { opacity: 0.6; transform: translateX(-50%) scaleX(1); }
+    50% { opacity: 1; transform: translateX(-50%) scaleX(1.15); }
+  }
+
+  /* 3D Cup wrapper with float + tilt */
+  .cup-3d-wrap {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    transform-style: preserve-3d;
+    animation: floatTilt 6s ease-in-out infinite;
+  }
+  @keyframes floatTilt {
+    0%   { transform: translate(-50%, -50%) rotateX(5deg) rotateY(-8deg) translateY(0px); }
+    25%  { transform: translate(-50%, -50%) rotateX(3deg) rotateY(4deg) translateY(-14px); }
+    50%  { transform: translate(-50%, -50%) rotateX(-2deg) rotateY(10deg) translateY(-20px); }
+    75%  { transform: translate(-50%, -50%) rotateX(4deg) rotateY(-2deg) translateY(-10px); }
+    100% { transform: translate(-50%, -50%) rotateX(5deg) rotateY(-8deg) translateY(0px); }
+  }
+
+  .cup-svg { width: 220px; height: 260px; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6)); }
+
+  /* Steam particles */
+  .steam { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); }
+  .steam-particle {
+    position: absolute; width: 4px; border-radius: 4px;
+    background: rgba(245,237,216,0.18);
+    filter: blur(3px);
+    animation: steamRise 3s ease-in infinite;
+  }
+  .steam-particle:nth-child(1) { height: 40px; left: -20px; animation-delay: 0s; }
+  .steam-particle:nth-child(2) { height: 55px; left: 0px; animation-delay: 0.6s; }
+  .steam-particle:nth-child(3) { height: 35px; left: 20px; animation-delay: 1.2s; }
+  @keyframes steamRise {
+    0%   { opacity: 0; transform: translateY(10px) scaleX(1); }
+    30%  { opacity: 0.8; }
+    100% { opacity: 0; transform: translateY(-70px) scaleX(2.5); }
+  }
+
+  /* Orbiting ring */
+  .orbit-ring {
+    position: absolute; top: 50%; left: 50%;
+    width: 280px; height: 280px;
+    margin: -140px 0 0 -140px;
+    border: 1px solid rgba(212,168,83,0.2);
+    border-radius: 50%;
+    transform: rotateX(72deg);
+    animation: orbitSpin 12s linear infinite;
+  }
+  .orbit-dot {
+    position: absolute; top: -4px; left: 50%; margin-left: -4px;
+    width: 8px; height: 8px; background: var(--gold);
+    border-radius: 50%; box-shadow: 0 0 12px var(--gold);
+  }
+  @keyframes orbitSpin { to { transform: rotateX(72deg) rotateZ(360deg); } }
+
+  /* Stats strip */
+  .hero-stats {
+    position: absolute; bottom: 2.5rem; left: 0; right: 0; z-index: 2;
+    display: flex; justify-content: center; gap: 0;
+    border-top: 1px solid rgba(212,168,83,0.1);
+  }
+  .stat-item {
+    padding: 1.5rem 3.5rem; border-right: 1px solid rgba(212,168,83,0.1);
+    text-align: center;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 800; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(245,237,216,0.4); margin-top: 0.35rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── ABOUT / STORY ── */
+  .section-story {
+    background: var(--fog); color: var(--espresso);
+    padding: 7rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .section-story::before {
+    content: 'STORY';
+    position: absolute; top: -0.5rem; right: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem; font-weight: 800; color: rgba(26,15,8,0.04);
+    line-height: 1; pointer-events: none; user-select: none;
+  }
+
+  .story-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: center;
+  }
+  .story-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 1rem;
+  }
+  .story-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700;
+    line-height: 1.15; color: var(--espresso); margin-bottom: 1.8rem;
+  }
+  .story-heading em { color: var(--amber); font-style: italic; }
+  .story-body {
+    font-size: 0.98rem; line-height: 1.85; color: rgba(26,15,8,0.65);
+    font-weight: 300;
+  }
+  .story-body p + p { margin-top: 1.2rem; }
+
+  /* 3D tilting card */
+  .story-card-wrap {
+    perspective: 900px;
+  }
+  .story-card {
+    background: var(--espresso); border-radius: 4px; overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.1s ease-out;
+    box-shadow: 0 40px 80px rgba(26,15,8,0.25), 0 10px 20px rgba(26,15,8,0.15);
+    cursor: default;
+  }
+  .card-img-area {
+    height: 280px; background:
+      linear-gradient(160deg, rgba(200,98,26,0.6) 0%, rgba(26,15,8,0.9) 100%),
+      repeating-linear-gradient(45deg, rgba(212,168,83,0.05) 0px, rgba(212,168,83,0.05) 1px, transparent 1px, transparent 8px);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .card-img-area::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 60% 40%, rgba(212,168,83,0.3) 0%, transparent 60%);
+  }
+  .card-cup-icon { font-size: 5rem; filter: drop-shadow(0 8px 20px rgba(200,98,26,0.6)); }
+  .card-body-area { padding: 2rem; }
+  .card-label {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.6rem;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 600; color: var(--cream);
+    margin-bottom: 0.6rem;
+  }
+  .card-sub { font-size: 0.82rem; color: rgba(245,237,216,0.45); line-height: 1.6; }
+  .card-rating {
+    display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem;
+  }
+  .stars { color: var(--gold); letter-spacing: 1px; font-size: 0.85rem; }
+  .rating-val {
+    font-family: 'Playfair Display', serif; font-size: 1rem;
+    font-weight: 600; color: var(--cream);
+  }
+  .rating-count { font-size: 0.75rem; color: rgba(245,237,216,0.4); }
+
+  /* ── MENU SECTION ── */
+  .section-menu {
+    background: var(--espresso); padding: 7rem 4rem;
+    position: relative;
+  }
+  .section-header {
+    text-align: center; max-width: 540px; margin: 0 auto 4.5rem;
+  }
+  .section-header .tag {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem; display: block;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+    color: var(--cream); line-height: 1.15;
+  }
+  .section-header h2 em { color: var(--amber); font-style: italic; }
+  .section-header p {
+    margin-top: 1rem; font-size: 0.9rem; line-height: 1.75;
+    color: rgba(245,237,216,0.45); font-weight: 300;
+  }
+
+  .menu-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+    background: rgba(212,168,83,0.08);
+    border: 1px solid rgba(212,168,83,0.08);
+  }
+  .menu-card {
+    background: var(--deep); padding: 2.2rem;
+    transition: background 0.3s, transform 0.3s;
+    cursor: default; position: relative; overflow: hidden;
+  }
+  .menu-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--amber);
+    transition: width 0.4s ease;
+  }
+  .menu-card:hover { background: var(--smoke); }
+  .menu-card:hover::before { width: 100%; }
+  .menu-card:hover .menu-icon { transform: scale(1.1) rotate(-5deg); }
+
+  .menu-icon { font-size: 2rem; margin-bottom: 1rem; display: block; transition: transform 0.3s; }
+  .menu-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 600; color: var(--cream);
+    margin-bottom: 0.4rem;
+  }
+  .menu-desc { font-size: 0.82rem; color: rgba(245,237,216,0.4); line-height: 1.6; margin-bottom: 1rem; }
+  .menu-price {
+    font-family: 'DM Mono', monospace; font-size: 0.75rem;
+    color: var(--gold); letter-spacing: 0.08em;
+  }
+
+  /* ── EXPERIENCE SECTION ── */
+  .section-experience {
+    background: var(--smoke); padding: 7rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .experience-inner { max-width: 1100px; margin: 0 auto; }
+  .exp-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    margin-top: 4rem;
+  }
+  .exp-item { text-align: center; padding: 2.5rem 1.5rem; }
+  .exp-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 800;
+    background: linear-gradient(135deg, var(--amber), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text; line-height: 1;
+  }
+  .exp-unit {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(245,237,216,0.3); margin-bottom: 0.6rem;
+  }
+  .exp-desc { font-size: 0.85rem; color: rgba(245,237,216,0.5); line-height: 1.65; }
+
+  /* ── MAP / FIND US ── */
+  .section-visit {
+    background: var(--fog); color: var(--espresso);
+    padding: 7rem 4rem;
+  }
+  .visit-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .visit-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 700;
+    color: var(--espresso); margin-bottom: 2rem; line-height: 1.2;
+  }
+  .visit-heading em { color: var(--amber); font-style: italic; }
+  .info-row {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem; padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(26,15,8,0.08);
+  }
+  .info-row:last-of-type { border-bottom: none; }
+  .info-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .info-label {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--amber); margin-bottom: 0.2rem;
+  }
+  .info-val { font-size: 0.92rem; color: rgba(26,15,8,0.7); line-height: 1.55; }
+
+  /* 3D map card */
+  .map-card {
+    background: var(--espresso); border-radius: 6px; overflow: hidden;
+    box-shadow: 0 30px 70px rgba(26,15,8,0.2);
+    transform: perspective(900px) rotateY(-6deg) rotateX(3deg);
+    transition: transform 0.4s ease;
+  }
+  .map-card:hover {
+    transform: perspective(900px) rotateY(-2deg) rotateX(1deg) translateY(-8px);
+  }
+  .map-placeholder {
+    height: 220px;
+    background: linear-gradient(135deg, #1a0f08 0%, #2d1c10 50%, #1a0f08 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  /* Simple street grid illustration */
+  .map-placeholder::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(212,168,83,0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,168,83,0.12) 1px, transparent 1px);
+    background-size: 35px 35px;
+  }
+  .map-placeholder::after {
+    content: '';
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px; height: 20px; background: var(--amber);
+    border-radius: 50% 50% 50% 0; transform: translate(-50%, -60%) rotate(-45deg);
+    box-shadow: 0 0 0 6px rgba(200,98,26,0.3), 0 0 24px rgba(200,98,26,0.6);
+  }
+  .map-info {
+    padding: 1.5rem; background: var(--espresso);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .map-address { font-size: 0.82rem; color: rgba(245,237,216,0.6); line-height: 1.5; }
+  .map-address strong { display: block; color: var(--cream); font-weight: 500; margin-bottom: 0.2rem; }
+  .map-link {
+    background: var(--amber); color: var(--fog); text-decoration: none;
+    padding: 0.6rem 1.2rem; border-radius: 2px;
+    font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 500; white-space: nowrap;
+    transition: background 0.3s;
+  }
+  .map-link:hover { background: #e0731f; }
+
+  /* ── HOURS SECTION ── */
+  .hours-strip {
+    background: var(--amber); padding: 2.5rem 4rem;
+    display: flex; justify-content: center; align-items: center; gap: 4rem;
+    flex-wrap: wrap;
+  }
+  .hours-item { text-align: center; color: var(--fog); }
+  .hours-day {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.7;
+    margin-bottom: 0.2rem;
+  }
+  .hours-time {
+    font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep); padding: 4rem;
+    border-top: 1px solid rgba(212,168,83,0.08);
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 600; color: var(--cream); margin-bottom: 0.8rem;
+  }
+  .footer-brand span { color: var(--gold); }
+  .footer-tagline { font-size: 0.85rem; color: rgba(245,237,216,0.35); line-height: 1.65; max-width: 280px; }
+  .footer-col h4 {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.65rem; }
+  .footer-col ul li a {
+    color: rgba(245,237,216,0.4); text-decoration: none; font-size: 0.85rem;
+    transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--cream); }
+  .footer-bottom {
+    max-width: 1100px; margin: 3rem auto 0;
+    padding-top: 1.5rem; border-top: 1px solid rgba(212,168,83,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; color: rgba(245,237,216,0.2);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; padding: 0 2rem; padding-top: 8rem; }
+    .hero-scene { display: none; }
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { display: none; }
+    .section-story, .section-menu, .section-experience, .section-visit { padding: 5rem 2rem; }
+    .story-inner, .visit-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .menu-grid, .exp-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-stats { display: none; }
+    .hours-strip { gap: 2rem; padding: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Coffee<span>&</span>Design</a>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a href="tel:+61353344707" class="nav-cta">Call Us</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Ballarat Central, Victoria</div>
+      <h1>
+        Where every cup is<br>
+        <em>crafted</em> with intent.
+        <span class="line2">Coffee By Design</span>
+      </h1>
+      <p class="hero-desc">
+        A neighbourhood café on Sturt Street where specialty coffee meets seasonal produce, thoughtful space, and the unhurried pleasure of a well-made thing.
+      </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#visit" class="btn-ghost">Find Us ↗</a>
+      </div>
+    </div>
+
+    <div class="hero-scene">
+      <div class="scene-wrap">
+        <div class="orbit-ring"><div class="orbit-dot"></div></div>
+        <div class="cup-3d-wrap">
+          <div class="steam">
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+            <div class="steam-particle"></div>
+          </div>
+          <!-- SVG Coffee Cup -->
+          <svg class="cup-svg" viewBox="0 0 220 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Saucer shadow -->
+            <ellipse cx="110" cy="238" rx="82" ry="10" fill="rgba(0,0,0,0.35)"/>
+            <!-- Saucer -->
+            <ellipse cx="110" cy="228" rx="80" ry="12" fill="#2A1810"/>
+            <ellipse cx="110" cy="226" rx="78" ry="10" fill="#3D2318"/>
+            <ellipse cx="110" cy="225" rx="60" ry="7" fill="#2A1810"/>
+            <!-- Cup body -->
+            <path d="M55 120 Q52 200 78 210 Q110 218 142 210 Q168 200 165 120 Z" fill="#3D2318"/>
+            <!-- Cup body highlight -->
+            <path d="M60 120 Q58 190 82 202 Q110 210 138 202 Q162 190 160 120 Z" fill="#4A2B1E"/>
+            <!-- Cup rim inner gradient -->
+            <ellipse cx="110" cy="120" rx="55" ry="16" fill="#5A3525"/>
+            <ellipse cx="110" cy="118" rx="52" ry="13" fill="#3D2318"/>
+            <!-- Coffee surface -->
+            <ellipse cx="110" cy="118" rx="49" ry="12" fill="#1F0F07"/>
+            <!-- Latte art swirl -->
+            <path d="M90 115 Q100 108 110 115 Q120 122 130 115" stroke="#C8621A" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+            <path d="M96 120 Q103 114 110 118 Q117 122 124 118" stroke="#D4A853" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <circle cx="110" cy="117" r="5" fill="#C8621A" opacity="0.5"/>
+            <!-- Handle -->
+            <path d="M165 140 Q195 140 195 165 Q195 190 165 190" stroke="#3D2318" stroke-width="14" fill="none" stroke-linecap="round"/>
+            <path d="M165 140 Q188 140 188 165 Q188 190 165 190" stroke="#4A2B1E" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <!-- Cup accent line -->
+            <path d="M62 155 Q110 163 158 155" stroke="rgba(212,168,83,0.3)" stroke-width="1.5" fill="none"/>
+            <!-- Logo mark on cup -->
+            <circle cx="110" cy="175" r="16" fill="rgba(200,98,26,0.15)" stroke="rgba(200,98,26,0.3)" stroke-width="1"/>
+            <text x="110" y="179" text-anchor="middle" font-family="serif" font-size="11" fill="rgba(212,168,83,0.7)" font-style="italic">C&D</text>
+          </svg>
+        </div>
+        <div class="glow-disc"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">4.6</div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">90+</div>
+      <div class="stat-label">Reviews</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7am</div>
+      <div class="stat-label">Opens Daily</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">$1–20</div>
+      <div class="stat-label">Per Person</div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section-story" id="story">
+  <div class="story-inner">
+    <div>
+      <div class="story-tag reveal">Our Philosophy</div>
+      <h2 class="story-heading reveal">Coffee as a<br><em>considered act.</em></h2>
+      <div class="story-body reveal">
+        <p>At Coffee By Design, we believe a great cup is the result of dozens of small decisions made well — the origin, the roast, the grind, the pour. We treat each one as a design problem worth solving.</p>
+        <p>Tucked into Ballarat Central on Sturt Street, our space is built for lingering: over a long black and a good book, or a working breakfast before the day begins. Dine in, take away, or have it delivered — we meet you wherever you are.</p>
+      </div>
+    </div>
+    <div class="story-card-wrap reveal">
+      <div class="story-card" id="tiltCard">
+        <div class="card-img-area">
+          <span class="card-cup-icon">☕</span>
+        </div>
+        <div class="card-body-area">
+          <div class="card-label">707 Sturt St, Ballarat Central</div>
+          <div class="card-title">Coffee By Design Ballarat</div>
+          <div class="card-sub">Café · Dine-in · Takeaway · Delivery<br>VIC 3350, Australia</div>
+          <div class="card-rating">
+            <span class="stars">★★★★★</span>
+            <span class="rating-val">4.6</span>
+            <span class="rating-count">(90 reviews)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="section-menu" id="menu">
+  <div class="section-header reveal">
+    <span class="tag">What We Serve</span>
+    <h2>A menu built around<br><em>the craft.</em></h2>
+    <p>Every item chosen to complement the coffee. Nothing here by accident.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <span class="menu-icon">☕</span>
+      <div class="menu-name">Signature Espresso</div>
+      <div class="menu-desc">Single-origin or house blend, pulled to order with a fine-tuned extraction window.</div>
+      <div class="menu-price">FROM $4.50</div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🥛</span>
+      <div class="menu-name">Flat White</div>
+      <div class="menu-desc">Ristretto base, micro-textured whole milk, poured in a classic 5oz ceramic.</div>
+      <div class="menu-price">FROM $5.00</div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🍵</span>
+      <div class="menu-name">Filter & Pour-Over</div>
+      <div class="menu-desc">Slow-drip single origin; the clearest expression of terroir in the cup.</div>
+      <div class="menu-price">FROM $6.50</div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🥐</span>
+      <div class="menu-name">Seasonal Pastries</div>
+      <div class="menu-desc">Baked fresh, sourced locally. Croissants, scrolls, and whatever the season brings.</div>
+      <div class="menu-price">FROM $5.00</div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🥗</span>
+      <div class="menu-name">All-Day Breakfast</div>
+      <div class="menu-desc">Eggs your way, house-made granola, avocado on toast with a thoughtful twist.</div>
+      <div class="menu-price">FROM $12.00</div>
+    </div>
+    <div class="menu-card reveal">
+      <span class="menu-icon">🧃</span>
+      <div class="menu-name">Cold Drinks</div>
+      <div class="menu-desc">Cold brew, iced lattes, and fresh-pressed juices. Made for Ballarat summers.</div>
+      <div class="menu-price">FROM $6.00</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section-experience">
+  <div class="experience-inner">
+    <div class="section-header reveal" style="text-align:left; max-width:100%; margin-bottom:0;">
+      <span class="tag" style="display:block; margin-bottom:0.8rem;">By The Numbers</span>
+      <h2 style="font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3.5vw,2.5rem); font-weight:700; color:var(--cream);">
+        Ballarat's most<br><em style="color:var(--amber); font-style:italic;">loved local café.</em>
+      </h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-item reveal">
+        <div class="exp-num">4.6</div>
+        <div class="exp-unit">Star Rating</div>
+        <div class="exp-desc">Consistently rated among the top cafés in central Ballarat on Google Maps.</div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-num">90+</div>
+        <div class="exp-unit">Verified Reviews</div>
+        <div class="exp-desc">Real stories from regulars and first-timers who keep coming back.</div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-num">3</div>
+        <div class="exp-unit">Ways to Order</div>
+        <div class="exp-desc">Dine in with us, grab it to go, or get delivery to your door.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS STRIP -->
+<div class="hours-strip">
+  <div class="hours-item">
+    <div class="hours-day">Mon – Fri</div>
+    <div class="hours-time">7:00 am – 4:00 pm</div>
+  </div>
+  <div class="hours-item">
+    <div class="hours-day">Saturday</div>
+    <div class="hours-time">7:00 am – 3:00 pm</div>
+  </div>
+  <div class="hours-item">
+    <div class="hours-day">Sunday</div>
+    <div class="hours-time">8:00 am – 2:00 pm</div>
+  </div>
+  <div class="hours-item">
+    <div class="hours-day">Public Holidays</div>
+    <div class="hours-time">Hours May Vary</div>
+  </div>
+</div>
+
+<!-- VISIT -->
+<section class="section-visit" id="visit">
+  <div class="visit-inner">
+    <div class="reveal">
+      <h2 class="visit-heading">Come find us<br>on <em>Sturt Street.</em></h2>
+      <div class="info-row">
+        <span class="info-icon">📍</span>
+        <div>
+          <div class="info-label">Address</div>
+          <div class="info-val">707 Sturt St, Ballarat Central<br>VIC 3350, Australia</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">📞</span>
+        <div>
+          <div class="info-label">Phone</div>
+          <div class="info-val"><a href="tel:+61353344707" style="color:inherit; text-decoration:none;">+61 3 5334 4707</a></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🌐</span>
+        <div>
+          <div class="info-label">Online</div>
+          <div class="info-val"><a href="https://facebook.com/cbdballarat" target="_blank" style="color:inherit;">facebook.com/cbdballarat</a></div>
+        </div>
+      </div>
+      <div class="info-row">
+        <span class="info-icon">🚗</span>
+        <div>
+          <div class="info-label">Getting Here</div>
+          <div class="info-val">Street parking on Sturt St and Dana St. A short walk from Ballarat Railway Station.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div class="map-card">
+        <div class="map-placeholder"></div>
+        <div class="map-info">
+          <div class="map-address">
+            <strong>Coffee By Design Ballarat</strong>
+            707 Sturt St, Ballarat Central VIC 3350
+          </div>
+          <a href="https://maps.google.com/?q=707+Sturt+St+Ballarat+Central+VIC+3350" target="_blank" class="map-link">Directions ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Coffee<span>&</span>Design</div>
+      <div class="footer-tagline">A café for people who care about the small things. 707 Sturt St, Ballarat Central VIC 3350.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+61353344707">+61 3 5334 4707</a></li>
+        <li><a href="https://facebook.com/cbdballarat" target="_blank">Facebook</a></li>
+        <li><a href="https://maps.google.com/?q=707+Sturt+St+Ballarat" target="_blank">Google Maps</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Coffee By Design Ballarat</span>
+    <span>707 Sturt St · Ballarat Central VIC 3350</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // 3D tilt on story card
+  const tiltCard = document.getElementById('tiltCard');
+  const cardWrap = tiltCard?.closest('.story-card-wrap');
+  if (cardWrap) {
+    cardWrap.addEventListener('mousemove', (e) => {
+      const rect = cardWrap.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      tiltCard.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 14}deg) translateZ(10px)`;
+    });
+    cardWrap.addEventListener('mouseleave', () => {
+      tiltCard.style.transform = 'rotateY(0) rotateX(0) translateZ(0)';
+    });
+  }
+
+  // Subtle parallax on hero cup
+  const cupWrap = document.querySelector('.cup-3d-wrap');
+  window.addEventListener('mousemove', (e) => {
+    if (!cupWrap) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 12;
+    const y = (e.clientY / window.innerHeight - 0.5) * 8;
+    cupWrap.style.setProperty('--mx', x + 'deg');
+    cupWrap.style.setProperty('--my', y + 'deg');
+  });
+</script>
+</body>
+</html>
